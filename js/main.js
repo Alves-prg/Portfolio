@@ -92,6 +92,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const form = document.querySelector('.contato form');
 const aviso = document.createElement('p');
 aviso.className = 'form-aviso';
+aviso.setAttribute('role', 'status'); // leitores de tela anunciam a mensagem
 form.appendChild(aviso);
 
 const botaoEnviar = form.querySelector('button[type="submit"]');
@@ -99,11 +100,11 @@ const botaoEnviar = form.querySelector('button[type="submit"]');
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // Sem serviço configurado no "action" do form: apenas simula o envio
+    // Sem serviço configurado no "action" do form, a mensagem não chegaria a lugar nenhum:
+    // avisa a pessoa com honestidade e indica outro canal (sem apagar o que ela escreveu)
     // (getAttribute lê o valor escrito no HTML, ex: "#", e não a URL completa)
     if (!form.getAttribute('action').startsWith('https://')) {
-        aviso.textContent = 'Thanks! Your message was received.';
-        form.reset();
+        aviso.textContent = 'The contact form is not available yet. Please reach me on LinkedIn.';
         return;
     }
 
