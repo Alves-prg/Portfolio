@@ -1,4 +1,10 @@
+// ===== Configuração geral =====
+const raiz = document.documentElement;
+// Respeita quem pediu "reduzir movimento" nas configurações do sistema
+const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // ===== Menu hambúrguer (celular) =====
+const header = document.querySelector('header');
 const menuBtn = document.querySelector('#menu-btn');
 const nav = document.querySelector('.nav');
 
@@ -14,10 +20,9 @@ function fecharMenu() {
     menuBtn.querySelector('i').className = 'bx bx-menu';
 }
 
-// Fecha o menu ao clicar em um link
+// Fecha o menu ao clicar em um link, com a tecla Esc ou ao clicar fora dele
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
 
-// Fecha o menu com a tecla Esc ou ao clicar fora dele
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') fecharMenu();
 });
@@ -27,12 +32,10 @@ document.addEventListener('click', (e) => {
 });
 
 // ===== Destaca no menu a seção visível =====
-const secoes = document.querySelectorAll('section[id]');
+// Considera ativa a seção que está cruzando a linha do meio da tela
 const links = document.querySelectorAll('.nav a');
 
-// Em vez de exigir 50% da seção na tela (seções altas no celular nunca chegam a isso),
-// considera ativa a seção que está cruzando a linha do meio da tela.
-const observador = new IntersectionObserver((entradas) => {
+const observadorMenu = new IntersectionObserver((entradas) => {
     entradas.forEach(entrada => {
         if (entrada.isIntersecting) {
             links.forEach(l => l.classList.toggle('ativo', l.getAttribute('href') === '#' + entrada.target.id));
@@ -40,7 +43,80 @@ const observador = new IntersectionObserver((entradas) => {
     });
 }, { rootMargin: '-50% 0px -50% 0px' });
 
-secoes.forEach(secao => observador.observe(secao));
+document.querySelectorAll('section[id]').forEach(secao => observadorMenu.observe(secao));
+
+// ===== Rolagem: header, barra de progresso, botão de topo e parallax do fundo =====
+const topoBtn = document.querySelector('.topo-btn');
+let rolagemAgendada = false;
+
+function atualizarRolagem() {
+    const y = window.scrollY;
+    const maximo = raiz.scrollHeight - window.innerHeight;
+
+    raiz.style.setProperty('--progresso', maximo > 0 ? y / maximo : 0);
+    if (!reduzMovimento) raiz.style.setProperty('--scroll', y);
+
+    header.classList.toggle('rolado', y > 30);
+    topoBtn.classList.toggle('visivel', y > 400);
+    rolagemAgendada = false;
+}
+
+// requestAnimationFrame: atualiza no máximo uma vez por quadro (mais leve)
+window.addEventListener('scroll', () => {
+    if (!rolagemAgendada) {
+        rolagemAgendada = true;
+        requestAnimationFrame(atualizarRolagem);
+    }
+}, { passive: true });
+
+atualizarRolagem();
+
+// ===== Luz que segue o mouse (grade do fundo e brilho dentro dos cards) =====
+if (!reduzMovimento && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('pointermove', (e) => {
+        raiz.style.setProperty('--mx', `${e.clientX}px`);
+        raiz.style.setProperty('--my', `${e.clientY}px`);
+    }, { passive: true });
+
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+            const area = card.getBoundingClientRect();
+            card.style.setProperty('--x', `${e.clientX - area.left}px`);
+            card.style.setProperty('--y', `${e.clientY - area.top}px`);
+        });
+    });
+}
+
+// ===== Efeito de digitação na Home =====
+const digitando = document.querySelector('.digitando');
+
+if (digitando && !reduzMovimento) {
+    const palavras = JSON.parse(digitando.dataset.palavras);
+    let indice = 0;
+    let letras = palavras[0].length; // começa com a primeira palavra completa
+    let apagando = true;
+
+    function passo() {
+        const palavra = palavras[indice];
+        letras += apagando ? -1 : 1;
+        digitando.textContent = palavra.slice(0, letras);
+
+        let espera = apagando ? 45 : 90;
+
+        if (!apagando && letras === palavra.length) {
+            apagando = true;   // terminou de escrever: espera e começa a apagar
+            espera = 1800;
+        } else if (apagando && letras === 0) {
+            apagando = false;  // apagou tudo: passa para a próxima palavra
+            indice = (indice + 1) % palavras.length;
+            espera = 400;
+        }
+
+        setTimeout(passo, espera);
+    }
+
+    setTimeout(passo, 2200);
+}
 
 // ===== Botões "Read More": abrem e fecham o conteúdo extra =====
 document.querySelectorAll('.btn-mais').forEach(botao => {
@@ -54,20 +130,12 @@ document.querySelectorAll('.btn-mais').forEach(botao => {
     });
 });
 
-// ===== Botão de voltar ao topo =====
-const topoBtn = document.querySelector('.topo-btn');
+// ===== Animações ao rolar (elementos com data-revelar) =====
+const revelaveis = document.querySelectorAll('[data-revelar]');
 
-window.addEventListener('scroll', () => {
-    topoBtn.classList.toggle('visivel', window.scrollY > 400);
-}, { passive: true });
-
-// ===== Animação dos elementos ao rolar a página =====
-// Só anima se o usuário não pediu "menos movimento" no sistema
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const alvos = document.querySelectorAll(
-        '.about-img, .about-content, .titulo-secao, .service-box, .portfolio-box, .contato form'
-    );
-
+if (reduzMovimento || !('IntersectionObserver' in window)) {
+    revelaveis.forEach(el => el.classList.add('visivel'));
+} else {
     const revelador = new IntersectionObserver((entradas) => {
         entradas.forEach(entrada => {
             if (entrada.isIntersecting) {
@@ -75,27 +143,27 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 revelador.unobserve(entrada.target); // anima só uma vez
             }
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
 
-    alvos.forEach(alvo => {
+    revelaveis.forEach(el => {
         // cards da mesma grade aparecem um depois do outro
-        const irmaos = [...alvo.parentElement.children];
-        if (alvo.matches('.service-box, .portfolio-box')) {
-            alvo.style.animationDelay = `${irmaos.indexOf(alvo) * 0.15}s`;
+        if (el.matches('.service-box, .portfolio-box')) {
+            const posicao = [...el.parentElement.children].indexOf(el);
+            el.style.setProperty('--atraso', `${posicao * 0.15}s`);
         }
-        alvo.classList.add('revelar');
-        revelador.observe(alvo);
+        revelador.observe(el);
     });
 }
 
 // ===== Formulário de contato =====
 const form = document.querySelector('.contato form');
+const botaoEnviar = form.querySelector('button[type="submit"]');
+const textoBotao = botaoEnviar.querySelector('span');
+
 const aviso = document.createElement('p');
 aviso.className = 'form-aviso';
 aviso.setAttribute('role', 'status'); // leitores de tela anunciam a mensagem
 form.appendChild(aviso);
-
-const botaoEnviar = form.querySelector('button[type="submit"]');
 
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -109,7 +177,7 @@ form.addEventListener('submit', async (e) => {
     }
 
     botaoEnviar.disabled = true;
-    botaoEnviar.textContent = 'Sending...';
+    textoBotao.textContent = 'Sending...';
     aviso.textContent = '';
 
     try {
@@ -127,6 +195,6 @@ form.addEventListener('submit', async (e) => {
         aviso.textContent = 'Something went wrong. Please try again or reach me on LinkedIn.';
     } finally {
         botaoEnviar.disabled = false;
-        botaoEnviar.textContent = 'Send Message';
+        textoBotao.textContent = 'Send Message';
     }
 });

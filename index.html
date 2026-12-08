@@ -6,14 +6,14 @@
     <title>Vinicius Alves | Full-Stack and Mobile Developer</title>
 
     <!-- SEO -->
-    <meta name="description" content="Portfolio of Vinicius Alves, Full-Stack and Mobile Developer building clean, fast and responsive web and mobile applications.">
+    <meta name="description" content="Portfolio of Vinicius Alves, Full-Stack and Mobile Developer building clean, fast and responsive web and mobile applications with C#, .NET and Angular.">
     <meta name="author" content="Vinicius Alves">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#07050a">
 
     <!-- Preview ao compartilhar o link (LinkedIn, WhatsApp...) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Vinicius Alves | Full-Stack and Mobile Developer">
-    <meta property="og:description" content="Clean, fast and responsive web and mobile applications.">
+    <meta property="og:description" content="Clean, fast and responsive web and mobile applications with C#, .NET and Angular.">
     <!-- Endereço do site no GitHub Pages (o og:image precisa de link completo) -->
     <meta property="og:url" content="https://alves-prg.github.io/Portfolio/">
     <meta property="og:image" content="https://alves-prg.github.io/Portfolio/imagens/file.png">
@@ -22,10 +22,10 @@
     <!-- Link de Favicon -->
     <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
 
-    <!-- Fonte Poppins (preconnect deixa o carregamento mais rápido) -->
+    <!-- Fontes: Poppins (textos) e JetBrains Mono (rótulos estilo código) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap">
 
     <!-- Ícones -->
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
@@ -33,13 +33,27 @@
     <!-- CSS customizado -->
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- Marca que o JS está ativo (as animações de scroll só escondem elementos se o JS rodar) -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <!-- defer: o JS carrega sem travar a renderização da página -->
     <script src="js/main.js" defer></script>
 </head>
 <body>
+    <!-- ===== Fundo animado: grade de quadrados, luz que segue o mouse e manchas roxas ===== -->
+    <div class="fundo" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="grade"></div>
+        <div class="grade grade-luz"></div>
+    </div>
+
+    <!-- Barra de progresso da rolagem -->
+    <div class="progresso" aria-hidden="true"></div>
+
     <header>
-        <!-- Menu de navegação escrito Portfolio-->
-        <a href="#home" class="logo">Portfolio</a>
+        <!-- Logo estilo tag de código -->
+        <a href="#home" class="logo"><span>&lt;</span>Vinicius<span>/&gt;</span></a>
 
         <!-- Botão hambúrguer (aparece só no celular) -->
         <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false"><i class='bx bx-menu'></i></button>
@@ -58,42 +72,73 @@
         <!-- ===== Home ===== -->
         <section class="home" id="home">
 
-            <!-- div para identificar conteudo de resumo pessoal -->
-            <div class="home-conteudo">
-                <p class="saudacao">Hello, I'm</p>
-                <h1>Vinicius Alves</h1>
-                <!-- Span identifica as palavras que ficaram em destaque-->
-                <h2>Full-Stack <span>Developer</span> and <span>Mobile</span></h2>
+            <!-- Caixa com cantos marcados -->
+            <div class="home-conteudo cantos">
+                <p class="rotulo">// hello world, I'm</p>
+                <h1>Vinicius <span class="texto-degrade">Alves</span></h1>
 
-                <p>
+                <!-- Texto que se "digita" sozinho (palavras definidas no data-palavras) -->
+                <h2 class="cargo">
+                    <span class="digitando" data-palavras='["Full-Stack Developer", ".NET Developer", "Angular Developer", "Mobile Developer"]'>Full-Stack Developer</span><span class="cursor" aria-hidden="true"></span>
+                </h2>
+
+                <p class="home-texto">
                     I build clean, fast and responsive web and mobile applications, turning ideas into simple and useful experiences.
                 </p>
 
-                <!-- Div para identificar local de midias sociais -->
-                <div class="midia-social">
-                    <a href="https://www.linkedin.com/in/vinicius-alves-de-almeida" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
-                    <a href="https://github.com/Alves-prg" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                <div class="home-botoes">
+                    <a href="cv/cv-vinicius-alves.pdf" class="btn btn-primario" download><i class='bx bx-download'></i> Download CV</a>
+                    <a href="#contact" class="btn">Contact Me</a>
                 </div>
 
-                <!-- Botão de download -->
-                <a href="cv/cv-vinicius-alves.pdf" class="btn" download>Download CV</a>
+                <!-- Redes sociais em quadrados -->
+                <div class="midia-social">
+                    <a href="https://www.linkedin.com/in/vinicius-alves-de-almeida" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                    <a href="https://github.com/Alves-prg" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                </div>
             </div>
 
-            <!-- Div para identificar local da foto de perfil -->
+            <!-- Foto com anel giratório, quadrado rotacionado e chips flutuando -->
             <div class="foto-perfil">
-                <img src="imagens/file.png" alt="Photo of Vinicius Alves" width="320" height="320">
+                <div class="foto-quadrado" aria-hidden="true"></div>
+                <div class="foto-anel" aria-hidden="true"></div>
+                <!-- recorte redondo com fundo em degradê (a foto tem fundo transparente) -->
+                <div class="foto-recorte">
+                    <img src="imagens/file.png" alt="Photo of Vinicius Alves" width="826" height="941">
+                </div>
+
+                <span class="chip chip-1" aria-hidden="true"><i class='bx bx-code-alt'></i> C#</span>
+                <span class="chip chip-2" aria-hidden="true"><i class='bx bxl-angular'></i> Angular</span>
+                <span class="chip chip-3" aria-hidden="true"><i class='bx bx-server'></i> .NET</span>
+                <span class="chip chip-4" aria-hidden="true"><i class='bx bxl-docker'></i> Docker</span>
             </div>
+
+            <!-- Indicador de rolar para baixo -->
+            <a href="#about" class="rolar-indicador" aria-label="Scroll down"><span></span></a>
         </section>
+
+        <!-- ===== Faixa infinita com a stack ===== -->
+        <div class="faixa" aria-hidden="true">
+            <div class="faixa-trilha">
+                <span>C#</span><span>.NET</span><span>ASP.NET Core</span><span>Entity Framework</span><span>REST APIs</span><span>Angular</span><span>TypeScript</span><span>SQL</span><span>Docker</span><span>Git</span>
+                <!-- repetido para o loop não ter "buraco" -->
+                <span>C#</span><span>.NET</span><span>ASP.NET Core</span><span>Entity Framework</span><span>REST APIs</span><span>Angular</span><span>TypeScript</span><span>SQL</span><span>Docker</span><span>Git</span>
+            </div>
+        </div>
 
         <!-- ===== About ===== -->
         <section class="about" id="about">
-            <div class="about-img">
-                <img src="imagens/file.png" alt="Vinicius Alves" width="340" height="340" loading="lazy">
+            <!-- Foto quadrada com moldura deslocada -->
+            <div class="about-img" data-revelar="left">
+                <div class="about-moldura" aria-hidden="true"></div>
+                <div class="foto-recorte">
+                    <img src="imagens/file.png" alt="Vinicius Alves" width="826" height="941" loading="lazy">
+                </div>
             </div>
 
-            <div class="about-content">
-                <h3>About Me</h3>
-                <h2>Full-Stack and Mobile <span>Developer</span></h2>
+            <div class="about-content" data-revelar="right">
+                <p class="rotulo">01 // about me</p>
+                <h2 class="titulo-secao">Full-Stack and Mobile <span>Developer</span></h2>
 
                 <p>
                     I am a developer focused on building clean, fast and responsive applications for the web and mobile. I enjoy turning ideas into simple interfaces and learning new technologies along the way.
@@ -106,7 +151,26 @@
                     </p>
                 </div>
 
-                <!-- Tecnologias (tags com borda) -->
+                <!-- Destaques em quadrados -->
+                <div class="destaques">
+                    <div class="destaque">
+                        <i class='bx bxs-graduation'></i>
+                        <strong>Education</strong>
+                        <span>Systems Analysis · PUCRS</span>
+                    </div>
+                    <div class="destaque">
+                        <i class='bx bx-plus-medical'></i>
+                        <strong>Background</strong>
+                        <span>IT in healthcare</span>
+                    </div>
+                    <div class="destaque">
+                        <i class='bx bx-target-lock'></i>
+                        <strong>Focus</strong>
+                        <span>.NET and Angular</span>
+                    </div>
+                </div>
+
+                <!-- Tecnologias -->
                 <ul class="skills">
                     <li>C#</li>
                     <li>.NET</li>
@@ -129,12 +193,15 @@
 
         <!-- ===== Serviços ===== -->
         <section class="service" id="service">
-            <h2 class="titulo-secao">My <span>Services</span></h2>
+            <div class="cabecalho-secao" data-revelar="up">
+                <p class="rotulo">02 // services</p>
+                <h2 class="titulo-secao">My <span>Services</span></h2>
+            </div>
 
             <div class="service-container">
-                <div class="service-box">
-                    <!-- Ícone de código -->
-                    <i class='bx bx-code'></i>
+                <div class="service-box card cantos" data-revelar="up">
+                    <span class="card-numero" aria-hidden="true">01</span>
+                    <div class="service-icone"><i class='bx bx-code-alt'></i></div>
                     <h3>Web Development</h3>
                     <p>Responsive and accessible websites built with HTML, CSS and Angular.</p>
                     <ul class="mais-conteudo" id="service-web" hidden>
@@ -142,12 +209,12 @@
                         <li>Single page applications with Angular</li>
                         <li>Responsive layout for any screen</li>
                     </ul>
-                    <button type="button" class="btn btn-mais" aria-expanded="false" aria-controls="service-web">Read More</button>
+                    <button type="button" class="btn-texto btn-mais" aria-expanded="false" aria-controls="service-web">Read More</button>
                 </div>
 
-                <div class="service-box">
-                    <!-- Ícone de chaves -->
-                    <i class='bx bx-code-curly'></i>
+                <div class="service-box card cantos" data-revelar="up">
+                    <span class="card-numero" aria-hidden="true">02</span>
+                    <div class="service-icone"><i class='bx bx-server'></i></div>
                     <h3>Back-End Development</h3>
                     <p>REST APIs and server-side logic with C#, ASP.NET Core and Entity Framework Core.</p>
                     <ul class="mais-conteudo" id="service-back" hidden>
@@ -155,12 +222,12 @@
                         <li>Database modeling with SQL and EF Core</li>
                         <li>Containerized applications with Docker</li>
                     </ul>
-                    <button type="button" class="btn btn-mais" aria-expanded="false" aria-controls="service-back">Read More</button>
+                    <button type="button" class="btn-texto btn-mais" aria-expanded="false" aria-controls="service-back">Read More</button>
                 </div>
 
-                <div class="service-box">
-                    <!-- Ícone de celular -->
-                    <i class='bx bx-devices'></i>
+                <div class="service-box card cantos" data-revelar="up">
+                    <span class="card-numero" aria-hidden="true">03</span>
+                    <div class="service-icone"><i class='bx bx-mobile-alt'></i></div>
                     <h3>Mobile Development</h3>
                     <p>Mobile applications with a clean interface and smooth user experience.</p>
                     <ul class="mais-conteudo" id="service-mobile" hidden>
@@ -168,18 +235,21 @@
                         <li>Interfaces focused on usability</li>
                         <li>Integration with APIs and services</li>
                     </ul>
-                    <button type="button" class="btn btn-mais" aria-expanded="false" aria-controls="service-mobile">Read More</button>
+                    <button type="button" class="btn-texto btn-mais" aria-expanded="false" aria-controls="service-mobile">Read More</button>
                 </div>
             </div>
         </section>
 
         <!-- ===== Projetos ===== -->
         <section class="portfolio" id="portfolio">
-            <h2 class="titulo-secao">Latest <span>Projects</span></h2>
+            <div class="cabecalho-secao" data-revelar="up">
+                <p class="rotulo">03 // portfolio</p>
+                <h2 class="titulo-secao">Latest <span>Projects</span></h2>
+            </div>
 
-            <!-- Container do portfolio: para adicionar um projeto, copie um <article> inteiro -->
+            <!-- Para adicionar um projeto, copie um <article> inteiro -->
             <div class="portfolio-container">
-                <article class="portfolio-box">
+                <article class="portfolio-box card cantos" data-revelar="zoom">
                     <div class="portfolio-img">
                         <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project One preview" loading="lazy">
                     </div>
@@ -203,7 +273,7 @@
                     </div>
                 </article>
 
-                <article class="portfolio-box">
+                <article class="portfolio-box card cantos" data-revelar="zoom">
                     <div class="portfolio-img">
                         <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project Two preview" loading="lazy">
                     </div>
@@ -212,14 +282,12 @@
                         <h3>Project Two</h3>
                         <p>Short description of the project, the problem it solves and its main features.</p>
 
-                        <!-- Tecnologias usadas no projeto -->
                         <ul class="portfolio-tags">
                             <li>C#</li>
                             <li>ASP.NET Core</li>
                             <li>Angular</li>
                         </ul>
 
-                        <!-- Links: site no ar e código no GitHub -->
                         <div class="portfolio-links">
                             <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bx-link-external'></i> Live</a>
                             <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bxl-github'></i> Code</a>
@@ -227,7 +295,7 @@
                     </div>
                 </article>
 
-                <article class="portfolio-box">
+                <article class="portfolio-box card cantos" data-revelar="zoom">
                     <div class="portfolio-img">
                         <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project Three preview" loading="lazy">
                     </div>
@@ -236,14 +304,12 @@
                         <h3>Project Three</h3>
                         <p>Short description of the project, the problem it solves and its main features.</p>
 
-                        <!-- Tecnologias usadas no projeto -->
                         <ul class="portfolio-tags">
                             <li>C#</li>
                             <li>ASP.NET Core</li>
                             <li>Angular</li>
                         </ul>
 
-                        <!-- Links: site no ar e código no GitHub -->
                         <div class="portfolio-links">
                             <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bx-link-external'></i> Live</a>
                             <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bxl-github'></i> Code</a>
@@ -255,10 +321,28 @@
 
         <!-- ===== Contato ===== -->
         <section class="contato" id="contact">
-            <h2 class="titulo-secao">Contact <span>Me</span></h2>
+            <!-- Coluna de texto e canais -->
+            <div class="contato-info" data-revelar="left">
+                <p class="rotulo">04 // contact</p>
+                <h2 class="titulo-secao">Let's <span>Talk</span></h2>
+                <p>
+                    Have a project, an opportunity or just want to say hi? Send me a message and I will get back to you.
+                </p>
 
-            <!-- caixa de formulário para preenchimento -->
-            <form action="#" method="post">
+                <div class="contato-canais">
+                    <a href="https://www.linkedin.com/in/vinicius-alves-de-almeida" target="_blank" rel="noopener noreferrer" class="canal">
+                        <i class='bx bxl-linkedin'></i>
+                        <span><strong>LinkedIn</strong>vinicius-alves-de-almeida</span>
+                    </a>
+                    <a href="https://github.com/Alves-prg" target="_blank" rel="noopener noreferrer" class="canal">
+                        <i class='bx bxl-github'></i>
+                        <span><strong>GitHub</strong>Alves-prg</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Formulário dentro de um card com cantos marcados -->
+            <form action="#" method="post" class="card cantos" data-revelar="right">
                 <div class="input-box">
                     <input type="text" name="name" placeholder="Full Name" aria-label="Full Name" autocomplete="name" required>
                     <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
@@ -272,19 +356,18 @@
                 <!-- Campo invisível anti-spam: robôs preenchem, pessoas não -->
                 <input type="text" name="_gotcha" class="anti-spam" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                <!-- Area de texto de mensagem -->
-                <textarea name="message" rows="8" placeholder="Message" aria-label="Message" required></textarea>
+                <textarea name="message" rows="6" placeholder="Message" aria-label="Message" required></textarea>
 
-                <!-- Botão de enviar -->
-                <button type="submit" class="btn">Send Message</button>
+                <button type="submit" class="btn btn-primario"><i class='bx bx-send'></i> <span>Send Message</span></button>
             </form>
         </section>
     </main>
 
     <footer>
-        <!-- Mesmos links da Home -->
+        <a href="#home" class="logo"><span>&lt;</span>Vinicius<span>/&gt;</span></a>
+
         <div class="midia-social">
-            <a href="https://www.linkedin.com/in/vinicius-alves-de-almeida" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
+            <a href="https://www.linkedin.com/in/vinicius-alves-de-almeida" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
             <a href="https://github.com/Alves-prg" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class='bx bxl-github'></i></a>
         </div>
 
@@ -293,6 +376,5 @@
 
     <!-- Botão de voltar ao topo (aparece ao rolar a página) -->
     <a href="#home" class="topo-btn" aria-label="Back to top"><i class='bx bx-up-arrow-alt'></i></a>
-
 </body>
 </html>
