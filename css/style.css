@@ -1,5 +1,5 @@
 @charset "UTF-8";
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap');
+/* A fonte Poppins é carregada no <head> do index.html (mais rápido que @import) */
 
 /* ===== Variáveis ===== */
 :root {
@@ -37,6 +37,12 @@ body {
 
 span {
     color: var(--accent-color);
+}
+
+/* Contorno visível só para quem navega pelo teclado (Tab) */
+:focus-visible {
+    outline: 1px solid var(--accent-color);
+    outline-offset: 4px;
 }
 
 section {
@@ -333,8 +339,16 @@ ul.mais-conteudo li::before {
     transition: transform 0.4s;
 }
 
-.portfolio-box:hover .portfolio-camada-baixo {
+.portfolio-box:hover .portfolio-camada-baixo,
+.portfolio-box:focus-within .portfolio-camada-baixo {
     transform: translateY(0);
+}
+
+/* Celular/tablet não tem hover: a camada fica sempre visível */
+@media (hover: none) {
+    .portfolio-camada-baixo {
+        transform: translateY(0);
+    }
 }
 
 .portfolio-camada-baixo h4 {

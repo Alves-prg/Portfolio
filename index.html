@@ -1,14 +1,36 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Pessoal</title>
+    <title>Vinicius Alves | Full-Stack and Mobile Developer</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Portfolio of Vinicius Alves, Full-Stack and Mobile Developer building clean, fast and responsive web and mobile applications.">
+    <meta name="author" content="Vinicius Alves">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Preview ao compartilhar o link (LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vinicius Alves | Full-Stack and Mobile Developer">
+    <meta property="og:description" content="Clean, fast and responsive web and mobile applications.">
+
     <!-- Link de Favicon -->
     <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+
+    <!-- Fonte Poppins (preconnect deixa o carregamento mais rápido) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
     <!-- CSS customizado -->
     <link rel="stylesheet" href="css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- defer: o JS carrega sem travar a renderização da página -->
+    <script src="js/main.js" defer></script>
 </head>
 <body>
     <header>
@@ -55,14 +77,14 @@
 
             <!-- Div para identificar local da foto de perfil -->
             <div class="foto-perfil">
-                <img src="imagens/file.png" alt="foto de perfil">
+                <img src="imagens/file.png" alt="Photo of Vinicius Alves" width="320" height="320">
             </div>
         </section>
 
         <!-- ===== About ===== -->
         <section class="about" id="about">
             <div class="about-img">
-                <img src="imagens/file.png" alt="About me">
+                <img src="imagens/file.png" alt="Vinicius Alves" width="340" height="340" loading="lazy">
             </div>
 
             <div class="about-content">
@@ -148,33 +170,33 @@
             <!-- Container do portfolio -->
             <div class="portfolio-container">
                 <div class="portfolio-box">
-                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview">
+                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview" loading="lazy">
 
                     <!-- Camada que sobe na foto -->
                     <div class="portfolio-camada-baixo">
                         <h4>Project One</h4>
                         <p>Short description of the project and the technologies used.</p>
-                        <a href="#"><i class='bx bx-link-external'></i></a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Open project"><i class='bx bx-link-external'></i></a>
                     </div>
                 </div>
 
                 <div class="portfolio-box">
-                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview">
+                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview" loading="lazy">
 
                     <div class="portfolio-camada-baixo">
                         <h4>Project Two</h4>
                         <p>Short description of the project and the technologies used.</p>
-                        <a href="#"><i class='bx bx-link-external'></i></a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Open project"><i class='bx bx-link-external'></i></a>
                     </div>
                 </div>
 
                 <div class="portfolio-box">
-                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview">
+                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview" loading="lazy">
 
                     <div class="portfolio-camada-baixo">
                         <h4>Project Three</h4>
                         <p>Short description of the project and the technologies used.</p>
-                        <a href="#"><i class='bx bx-link-external'></i></a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Open project"><i class='bx bx-link-external'></i></a>
                     </div>
                 </div>
             </div>
@@ -187,17 +209,17 @@
             <!-- caixa de formulário para preenchimento -->
             <form action="#" method="post">
                 <div class="input-box">
-                    <input type="text" name="name" placeholder="Full Name" required>
-                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="text" name="name" placeholder="Full Name" aria-label="Full Name" autocomplete="name" required>
+                    <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
                 </div>
 
                 <div class="input-box">
-                    <input type="tel" name="phone" placeholder="Phone Number">
-                    <input type="text" name="subject" placeholder="Subject">
+                    <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number" autocomplete="tel">
+                    <input type="text" name="subject" placeholder="Subject" aria-label="Subject">
                 </div>
 
                 <!-- Area de texto de mensagem -->
-                <textarea name="message" rows="8" placeholder="Message" required></textarea>
+                <textarea name="message" rows="8" placeholder="Message" aria-label="Message" required></textarea>
 
                 <!-- Botão de enviar -->
                 <button type="submit" class="btn">Send Message</button>
@@ -212,6 +234,5 @@
     <!-- Botão de voltar ao topo (aparece ao rolar a página) -->
     <a href="#home" class="topo-btn" aria-label="Back to top"><i class='bx bx-up-arrow-alt'></i></a>
 
-    <script src="js/main.js"></script>
 </body>
 </html>
