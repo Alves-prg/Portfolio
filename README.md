@@ -22,7 +22,11 @@ A single-page, responsive website with a minimalist dark design: thin borders, p
 - Keyboard navigation and accessible form fields
 - SEO and Open Graph meta tags
 
-## Built with
+## Main stack
+
+C#, .NET, ASP.NET Core, Entity Framework Core, REST APIs, Angular, TypeScript, HTML, CSS, Java, SQL, Docker, Git and GitHub.
+
+## This site is built with
 
 - HTML5
 - CSS3 (Flexbox, Grid, custom properties, media queries)
