@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Pessoal</title>
     <!-- Link de Favicon -->
-    <link rel="shortcut icon" href="#" type="image/x-icon">
+    <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
     <!-- CSS customizado -->
     <link rel="stylesheet" href="css/style.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
@@ -74,7 +74,25 @@
                     I am a developer focused on building clean, fast and responsive applications for the web and mobile. I enjoy turning ideas into simple interfaces and learning new technologies along the way.
                 </p>
 
-                <a href="#" class="btn">Read More</a>
+                <!-- Texto extra: aparece ao clicar em "Read More" -->
+                <div class="mais-conteudo" id="about-mais" hidden>
+                    <p>
+                        I care about well-organized code, good user experience and accessibility. I like working on the whole product, from the interface to the API, and I am always looking for new challenges to grow as a developer.
+                    </p>
+                </div>
+
+                <!-- Tecnologias (tags com borda) -->
+                <ul class="skills">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>TypeScript</li>
+                    <li>Angular</li>
+                    <li>Node.js</li>
+                    <li>Git</li>
+                </ul>
+
+                <button type="button" class="btn btn-mais" aria-expanded="false" aria-controls="about-mais">Read More</button>
             </div>
         </section>
 
@@ -88,7 +106,12 @@
                     <i class='bx bx-code'></i>
                     <h3>Web Development</h3>
                     <p>Responsive and accessible websites built with HTML, CSS and Angular.</p>
-                    <a href="#" class="btn">Read More</a>
+                    <ul class="mais-conteudo" id="service-web" hidden>
+                        <li>Landing pages and institutional websites</li>
+                        <li>Single page applications with Angular</li>
+                        <li>Responsive layout for any screen</li>
+                    </ul>
+                    <button type="button" class="btn btn-mais" aria-expanded="false" aria-controls="service-web">Read More</button>
                 </div>
 
                 <div class="service-box">
@@ -96,7 +119,12 @@
                     <i class='bx bx-code-curly'></i>
                     <h3>Back-End Development</h3>
                     <p>APIs and server-side logic that keep your application fast and reliable.</p>
-                    <a href="#" class="btn">Read More</a>
+                    <ul class="mais-conteudo" id="service-back" hidden>
+                        <li>REST APIs and integrations</li>
+                        <li>Database modeling</li>
+                        <li>Authentication and security</li>
+                    </ul>
+                    <button type="button" class="btn btn-mais" aria-expanded="false" aria-controls="service-back">Read More</button>
                 </div>
 
                 <div class="service-box">
@@ -104,7 +132,12 @@
                     <i class='bx bx-devices'></i>
                     <h3>Mobile Development</h3>
                     <p>Mobile applications with a clean interface and smooth user experience.</p>
-                    <a href="#" class="btn">Read More</a>
+                    <ul class="mais-conteudo" id="service-mobile" hidden>
+                        <li>Android and iOS applications</li>
+                        <li>Interfaces focused on usability</li>
+                        <li>Integration with APIs and services</li>
+                    </ul>
+                    <button type="button" class="btn btn-mais" aria-expanded="false" aria-controls="service-mobile">Read More</button>
                 </div>
             </div>
         </section>
@@ -176,6 +209,9 @@
     <footer>
         <p>Copyright &copy; 2026 by Vinicius Alves, All Rights Reserved</p>
     </footer>
+
+    <!-- Botão de voltar ao topo (aparece ao rolar a página) -->
+    <a href="#home" class="topo-btn" aria-label="Back to top"><i class='bx bx-up-arrow-alt'></i></a>
 
     <script src="js/main.js"></script>
 </body>

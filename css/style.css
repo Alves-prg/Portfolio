@@ -220,6 +220,50 @@ button.btn {
     margin-bottom: 2rem;
 }
 
+/* Skills: tags só com borda */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.skills li {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 300;
+    border: 1px solid var(--line-color);
+    transition: 0.4s;
+}
+
+.skills li:hover {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Conteúdo extra aberto pelo "Read More" */
+.mais-conteudo {
+    animation: aparecer 0.5s ease both;
+}
+
+ul.mais-conteudo {
+    list-style: none;
+    font-weight: 300;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
+
+ul.mais-conteudo li {
+    padding: 0.3rem 0;
+}
+
+ul.mais-conteudo li::before {
+    content: "— ";
+    color: var(--accent-color);
+}
+
 /* ===== Serviços: cards só com borda ===== */
 .service-container {
     display: grid;
@@ -367,10 +411,57 @@ footer {
     border-top: 1px solid var(--line-color);
 }
 
+/* ===== Botão de voltar ao topo ===== */
+.topo-btn {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    color: var(--text-color);
+    background: var(--bg-color-01);
+    border: 1px solid var(--line-color);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+    z-index: 90;
+}
+
+.topo-btn.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+.topo-btn:hover {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* ===== Animação ao rolar (classe adicionada pelo JS) ===== */
+.revelar {
+    opacity: 0;
+}
+
+.revelar.visivel {
+    animation: aparecer 0.8s ease both;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; translate: 0 30px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
 /* ===== Acessibilidade: menos movimento ===== */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .home-conteudo { animation: none; }
+    .home-conteudo,
+    .mais-conteudo,
+    .revelar.visivel { animation: none; }
+    .revelar { opacity: 1; }
 }
 
 /* ===== Responsivo ===== */
@@ -429,5 +520,10 @@ footer {
 
     .titulo-secao {
         font-size: 2rem;
+    }
+
+    .topo-btn {
+        right: 1rem;
+        bottom: 1rem;
     }
 }
