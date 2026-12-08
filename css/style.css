@@ -305,66 +305,101 @@ ul.mais-conteudo li::before {
     margin-bottom: 1.5rem;
 }
 
-/* ===== Projetos ===== */
+/* ===== Projetos: card com imagem em cima e informações embaixo ===== */
 .portfolio-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
 }
 
 .portfolio-box {
-    position: relative;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--line-color);
-    aspect-ratio: 4 / 3;
+    transition: border-color 0.4s;
 }
 
-.portfolio-box img {
+.portfolio-box:hover,
+.portfolio-box:focus-within {
+    border-color: var(--accent-color);
+}
+
+.portfolio-img {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line-color);
+}
+
+.portfolio-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.6s;
 }
 
-/* camada que sobe na foto ao passar o mouse */
-.portfolio-camada-baixo {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
+/* zoom suave na imagem ao passar o mouse */
+.portfolio-box:hover .portfolio-img img {
+    transform: scale(1.05);
+}
+
+.portfolio-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     padding: 1.5rem;
-    background: rgba(0, 0, 0, 0.9);
-    border-top: 1px solid var(--accent-color);
-    transform: translateY(100%);
-    transition: transform 0.4s;
 }
 
-.portfolio-box:hover .portfolio-camada-baixo,
-.portfolio-box:focus-within .portfolio-camada-baixo {
-    transform: translateY(0);
-}
-
-/* Celular/tablet não tem hover: a camada fica sempre visível */
-@media (hover: none) {
-    .portfolio-camada-baixo {
-        transform: translateY(0);
-    }
-}
-
-.portfolio-camada-baixo h4 {
+.portfolio-info h3 {
     font-size: 1.2rem;
     font-weight: 500;
 }
 
-.portfolio-camada-baixo p {
+.portfolio-info p {
     font-weight: 300;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     margin: 0.5rem 0 1rem;
+    color: var(--text-muted);
 }
 
-.portfolio-camada-baixo a {
-    font-size: 1.4rem;
+/* tags de tecnologia: versão menor das skills */
+.portfolio-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin-bottom: 1.2rem;
+}
+
+.portfolio-tags li {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 300;
+    border: 1px solid var(--line-color);
+}
+
+/* links ficam sempre no rodapé do card, mesmo com textos de tamanhos diferentes */
+.portfolio-links {
+    margin-top: auto;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.portfolio-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-color);
+    font-weight: 300;
+    transition: color 0.4s;
+}
+
+.portfolio-links a:hover {
     color: var(--accent-color);
+}
+
+.portfolio-links i {
+    font-size: 1.2rem;
 }
 
 /* ===== Contato: formulário minimalista ===== */
@@ -432,6 +467,15 @@ footer {
     font-weight: 300;
     font-size: 0.9rem;
     border-top: 1px solid var(--line-color);
+}
+
+footer .midia-social {
+    justify-content: center;
+    margin-bottom: 0.8rem;
+}
+
+footer .midia-social a {
+    font-size: 1.4rem;
 }
 
 /* ===== Botão de voltar ao topo ===== */

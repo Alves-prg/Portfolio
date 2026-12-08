@@ -14,6 +14,10 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Vinicius Alves | Full-Stack and Mobile Developer">
     <meta property="og:description" content="Clean, fast and responsive web and mobile applications.">
+    <!-- Endereço do site no GitHub Pages (o og:image precisa de link completo) -->
+    <meta property="og:url" content="https://alves-prg.github.io/Portfolio/">
+    <meta property="og:image" content="https://alves-prg.github.io/Portfolio/imagens/file.png">
+    <link rel="canonical" href="https://alves-prg.github.io/Portfolio/">
 
     <!-- Link de Favicon -->
     <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
@@ -173,38 +177,79 @@
         <section class="portfolio" id="portfolio">
             <h2 class="titulo-secao">Latest <span>Projects</span></h2>
 
-            <!-- Container do portfolio -->
+            <!-- Container do portfolio: para adicionar um projeto, copie um <article> inteiro -->
             <div class="portfolio-container">
-                <div class="portfolio-box">
-                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview" loading="lazy">
-
-                    <!-- Camada que sobe na foto -->
-                    <div class="portfolio-camada-baixo">
-                        <h4>Project One</h4>
-                        <p>Short description of the project and the technologies used.</p>
-                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Open project"><i class='bx bx-link-external'></i></a>
+                <article class="portfolio-box">
+                    <div class="portfolio-img">
+                        <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project One preview" loading="lazy">
                     </div>
-                </div>
 
-                <div class="portfolio-box">
-                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview" loading="lazy">
+                    <div class="portfolio-info">
+                        <h3>Project One</h3>
+                        <p>Short description of the project, the problem it solves and its main features.</p>
 
-                    <div class="portfolio-camada-baixo">
-                        <h4>Project Two</h4>
-                        <p>Short description of the project and the technologies used.</p>
-                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Open project"><i class='bx bx-link-external'></i></a>
+                        <!-- Tecnologias usadas no projeto -->
+                        <ul class="portfolio-tags">
+                            <li>C#</li>
+                            <li>ASP.NET Core</li>
+                            <li>Angular</li>
+                        </ul>
+
+                        <!-- Links: site no ar e código no GitHub -->
+                        <div class="portfolio-links">
+                            <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bx-link-external'></i> Live</a>
+                            <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bxl-github'></i> Code</a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="portfolio-box">
-                    <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview" loading="lazy">
-
-                    <div class="portfolio-camada-baixo">
-                        <h4>Project Three</h4>
-                        <p>Short description of the project and the technologies used.</p>
-                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Open project"><i class='bx bx-link-external'></i></a>
+                <article class="portfolio-box">
+                    <div class="portfolio-img">
+                        <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project Two preview" loading="lazy">
                     </div>
-                </div>
+
+                    <div class="portfolio-info">
+                        <h3>Project Two</h3>
+                        <p>Short description of the project, the problem it solves and its main features.</p>
+
+                        <!-- Tecnologias usadas no projeto -->
+                        <ul class="portfolio-tags">
+                            <li>C#</li>
+                            <li>ASP.NET Core</li>
+                            <li>Angular</li>
+                        </ul>
+
+                        <!-- Links: site no ar e código no GitHub -->
+                        <div class="portfolio-links">
+                            <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bx-link-external'></i> Live</a>
+                            <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bxl-github'></i> Code</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="portfolio-box">
+                    <div class="portfolio-img">
+                        <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project Three preview" loading="lazy">
+                    </div>
+
+                    <div class="portfolio-info">
+                        <h3>Project Three</h3>
+                        <p>Short description of the project, the problem it solves and its main features.</p>
+
+                        <!-- Tecnologias usadas no projeto -->
+                        <ul class="portfolio-tags">
+                            <li>C#</li>
+                            <li>ASP.NET Core</li>
+                            <li>Angular</li>
+                        </ul>
+
+                        <!-- Links: site no ar e código no GitHub -->
+                        <div class="portfolio-links">
+                            <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bx-link-external'></i> Live</a>
+                            <a href="#" target="_blank" rel="noopener noreferrer"><i class='bx bxl-github'></i> Code</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -237,6 +282,12 @@
     </main>
 
     <footer>
+        <!-- Mesmos links da Home -->
+        <div class="midia-social">
+            <a href="https://www.linkedin.com/in/vinicius-alves-de-almeida" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
+            <a href="https://github.com/Alves-prg" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+        </div>
+
         <p>Copyright &copy; 2026 by Vinicius Alves, All Rights Reserved</p>
     </footer>
 
