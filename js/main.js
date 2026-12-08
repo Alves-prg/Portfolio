@@ -8,26 +8,37 @@ menuBtn.addEventListener('click', () => {
     menuBtn.querySelector('i').className = aberto ? 'bx bx-x' : 'bx bx-menu';
 });
 
+function fecharMenu() {
+    nav.classList.remove('aberto');
+    menuBtn.setAttribute('aria-expanded', false);
+    menuBtn.querySelector('i').className = 'bx bx-menu';
+}
+
 // Fecha o menu ao clicar em um link
-nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        nav.classList.remove('aberto');
-        menuBtn.setAttribute('aria-expanded', false);
-        menuBtn.querySelector('i').className = 'bx bx-menu';
-    });
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
+
+// Fecha o menu com a tecla Esc ou ao clicar fora dele
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fecharMenu();
+});
+
+document.addEventListener('click', (e) => {
+    if (nav.classList.contains('aberto') && !e.target.closest('header')) fecharMenu();
 });
 
 // ===== Destaca no menu a seção visível =====
 const secoes = document.querySelectorAll('section[id]');
 const links = document.querySelectorAll('.nav a');
 
+// Em vez de exigir 50% da seção na tela (seções altas no celular nunca chegam a isso),
+// considera ativa a seção que está cruzando a linha do meio da tela.
 const observador = new IntersectionObserver((entradas) => {
     entradas.forEach(entrada => {
         if (entrada.isIntersecting) {
             links.forEach(l => l.classList.toggle('ativo', l.getAttribute('href') === '#' + entrada.target.id));
         }
     });
-}, { threshold: 0.5 });
+}, { rootMargin: '-50% 0px -50% 0px' });
 
 secoes.forEach(secao => observador.observe(secao));
 
