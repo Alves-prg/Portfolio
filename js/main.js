@@ -94,8 +94,38 @@ const aviso = document.createElement('p');
 aviso.className = 'form-aviso';
 form.appendChild(aviso);
 
-form.addEventListener('submit', (e) => {
-    e.preventDefault(); // ainda sem back-end: apenas simula o envio
-    aviso.textContent = 'Thanks! Your message was received.';
-    form.reset();
+const botaoEnviar = form.querySelector('button[type="submit"]');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Sem serviço configurado no "action" do form: apenas simula o envio
+    // (getAttribute lê o valor escrito no HTML, ex: "#", e não a URL completa)
+    if (!form.getAttribute('action').startsWith('https://')) {
+        aviso.textContent = 'Thanks! Your message was received.';
+        form.reset();
+        return;
+    }
+
+    botaoEnviar.disabled = true;
+    botaoEnviar.textContent = 'Sending...';
+    aviso.textContent = '';
+
+    try {
+        const resposta = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+        });
+
+        if (!resposta.ok) throw new Error('Falha no envio');
+
+        aviso.textContent = 'Thanks! Your message was sent. I will reply soon.';
+        form.reset();
+    } catch {
+        aviso.textContent = 'Something went wrong. Please try again or reach me on LinkedIn.';
+    } finally {
+        botaoEnviar.disabled = false;
+        botaoEnviar.textContent = 'Send Message';
+    }
 });

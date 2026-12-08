@@ -218,6 +218,9 @@
                     <input type="text" name="subject" placeholder="Subject" aria-label="Subject">
                 </div>
 
+                <!-- Campo invisível anti-spam: robôs preenchem, pessoas não -->
+                <input type="text" name="_gotcha" class="anti-spam" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <!-- Area de texto de mensagem -->
                 <textarea name="message" rows="8" placeholder="Message" aria-label="Message" required></textarea>
 

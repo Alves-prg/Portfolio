@@ -411,6 +411,15 @@ ul.mais-conteudo li::before {
     color: var(--text-muted);
 }
 
+.anti-spam {
+    display: none;
+}
+
+button.btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
 .form-aviso {
     margin-top: 1rem;
     color: var(--accent-color);
