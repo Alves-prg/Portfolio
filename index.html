@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Pessoal</title>
     <!-- Link de Favicon -->
-   <link rel="shortcut icon" href="#" type="image/x-icon">
+    <link rel="shortcut icon" href="#" type="image/x-icon">
     <!-- CSS customizado -->
     <link rel="stylesheet" href="css/style.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
@@ -13,199 +13,170 @@
 <body>
     <header>
         <!-- Menu de navegação escrito Portfolio-->
-       <a href="#home" class="logo">Portfolio</a>
+        <a href="#home" class="logo">Portfolio</a>
 
-       <!-- Botão hambúrguer (aparece só no celular) -->
-       <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false"><i class='bx bx-menu'></i></button>
+        <!-- Botão hambúrguer (aparece só no celular) -->
+        <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false"><i class='bx bx-menu'></i></button>
 
-       <!-- Menu de navegação dos tópicos -->
-       <div class="nav">
-
-        <!-- @ancoragem de tópicos -->
-        <a href="#home">Home</a>
-        <a href="#service">Service</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#contact">Contact</a>
-        <a href="#about">About</a>
-       </div>
+        <!-- Menu de navegação dos tópicos (mesma ordem das seções) -->
+        <nav class="nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#service">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <!-- Ínicio section-->
-    <section class="home" id="home">
+    <main>
+        <!-- ===== Home ===== -->
+        <section class="home" id="home">
 
-        <!-- div para identificar conteudo de resumo pessoal -->
-        <div class="home-conteudo">
-        <h1>Hello, I'm</h1>
-        <h2>Vinicius Alves</h2>
-        <h3>Full-Stack <span>Developer</span> and <span>Mobile</span></h3>  
-        <!-- Span identifica as palavras que ficaram em destaque-->
-          
-        
-        <p>
-            I build clean, fast and responsive web and mobile applications, turning ideas into simple and useful experiences.
-        </p>
+            <!-- div para identificar conteudo de resumo pessoal -->
+            <div class="home-conteudo">
+                <p class="saudacao">Hello, I'm</p>
+                <h1>Vinicius Alves</h1>
+                <!-- Span identifica as palavras que ficaram em destaque-->
+                <h2>Full-Stack <span>Developer</span> and <span>Mobile</span></h2>
 
-        <!-- Div para identificar local de midias sociais -->
-        <div class="midia-social">
-            <a href="#"><i class='bx bxl-facebook-circle'></i></a>
-            <a href="#"><i class='bx bxl-instagram'></i></a>
-            <a href="#"><i class='bx bxl-linkedin-square'></i></a>
-        </div>
+                <p>
+                    I build clean, fast and responsive web and mobile applications, turning ideas into simple and useful experiences.
+                </p>
 
-        <!-- Botão de download -->
-        <div>
-            <a href="#" class="btn">Download CV</a>
-        </div>
-    </div>
-
-    <!-- Div para identificar local da foto de perfil -->
-    <div class="foto-perfil">
-        <img src="imagens/file.png" alt="foto de perfil">
-    </div>
-
-    </section>
-
-    <!-- Serviços section -->
-    <section class="service" id="service">
-        <h2>My <span>Services</span></h2>
-
-                <div class="service-container">
-                    <div class="service-box">
-                        <!-- Ícone de código -->
-                        <i class='bx bx-code'></i>
-                        <h3>Web Development</h3>
-
-                        <p>
-                            Responsive and accessible websites built with HTML, CSS and Angular.
-                        </p>
-
-                        <a href="#" class="btn">Read More</a>
-                    </div>
-
-                    <div class="service-box">
-                        <!-- Icone de código -->
-                        <i class='bx bx-code-curly'></i>
-                        <h3>Back-End Development</h3>
-        
-                        <p>
-                            APIs and server-side logic that keep your application fast and reliable.
-                        </p>
-
-                        <a href="#" class="btn">Read More</a>
-                    </div>
-
-                    <div class="service-box">
-                        <!-- Ícone de celular -->
-                        <i class='bx bx-devices'></i>
-                        <h3>Mobile Development</h3>
-        
-                        <p>
-                                Mobile applications with a clean interface and smooth user experience.
-                        </p>
-
-                        <a href="#" class="btn">Read More</a>
-                    </div>
+                <!-- Div para identificar local de midias sociais -->
+                <div class="midia-social">
+                    <a href="#"><i class='bx bxl-facebook-circle'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                    <a href="#"><i class='bx bxl-linkedin-square'></i></a>
                 </div>
-        
-            </section>
-    
-    <!-- Portfolio section -->
-    <!-- Define a class e nome da sessão -->
-    <section class="portfolio" id="portfolio">
-        <h2>Projects</h2>
+
+                <!-- Botão de download -->
+                <a href="#" class="btn">Download CV</a>
+            </div>
+
+            <!-- Div para identificar local da foto de perfil -->
+            <div class="foto-perfil">
+                <img src="imagens/file.png" alt="foto de perfil">
+            </div>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section class="about" id="about">
+            <div class="about-img">
+                <img src="imagens/file.png" alt="About me">
+            </div>
+
+            <div class="about-content">
+                <h3>About Me</h3>
+                <h2>Full-Stack and Mobile <span>Developer</span></h2>
+
+                <p>
+                    I am a developer focused on building clean, fast and responsive applications for the web and mobile. I enjoy turning ideas into simple interfaces and learning new technologies along the way.
+                </p>
+
+                <a href="#" class="btn">Read More</a>
+            </div>
+        </section>
+
+        <!-- ===== Serviços ===== -->
+        <section class="service" id="service">
+            <h2 class="titulo-secao">My <span>Services</span></h2>
+
+            <div class="service-container">
+                <div class="service-box">
+                    <!-- Ícone de código -->
+                    <i class='bx bx-code'></i>
+                    <h3>Web Development</h3>
+                    <p>Responsive and accessible websites built with HTML, CSS and Angular.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+
+                <div class="service-box">
+                    <!-- Ícone de chaves -->
+                    <i class='bx bx-code-curly'></i>
+                    <h3>Back-End Development</h3>
+                    <p>APIs and server-side logic that keep your application fast and reliable.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+
+                <div class="service-box">
+                    <!-- Ícone de celular -->
+                    <i class='bx bx-devices'></i>
+                    <h3>Mobile Development</h3>
+                    <p>Mobile applications with a clean interface and smooth user experience.</p>
+                    <a href="#" class="btn">Read More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Projetos ===== -->
+        <section class="portfolio" id="portfolio">
+            <h2 class="titulo-secao">Latest <span>Projects</span></h2>
 
             <!-- Container do portfolio -->
             <div class="portfolio-container">
                 <div class="portfolio-box">
                     <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview">
 
-                    <!-- Div para identificar camada que subira na foto -->
+                    <!-- Camada que sobe na foto -->
                     <div class="portfolio-camada-baixo">
                         <h4>Project One</h4>
-
                         <p>Short description of the project and the technologies used.</p>
-
                         <a href="#"><i class='bx bx-link-external'></i></a>
                     </div>
                 </div>
+
                 <div class="portfolio-box">
                     <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview">
-                    
-                     <!-- Div para identificar camada que subira na foto -->
+
                     <div class="portfolio-camada-baixo">
                         <h4>Project Two</h4>
-
                         <p>Short description of the project and the technologies used.</p>
-
                         <a href="#"><i class='bx bx-link-external'></i></a>
                     </div>
                 </div>
+
                 <div class="portfolio-box">
                     <img src="imagens/desenvolvimento-profissional-do-site-em-construcao-por-desenvolvedores-que-corrigem-o-codigo_1332471-4491.avif" alt="Project preview">
 
-                    <!-- Div para identificar camada que subira na foto -->
                     <div class="portfolio-camada-baixo">
                         <h4>Project Three</h4>
-
                         <p>Short description of the project and the technologies used.</p>
-
                         <a href="#"><i class='bx bx-link-external'></i></a>
                     </div>
                 </div>
-                
             </div>
-    </section>
+        </section>
 
-    <!-- Contato section -->
-    <!-- Define a sessão sobre o contato -->
-    <section class="contato" id="contact">
-        <h2>Contact <span>Me</span></h2>
+        <!-- ===== Contato ===== -->
+        <section class="contato" id="contact">
+            <h2 class="titulo-secao">Contact <span>Me</span></h2>
 
-        <!-- caixa de formulário para preenchimento --> 
-        <form action="#" method="post">
-            <!-- div para caixa -->
-            <div class="input-box">
-                <!--  input do tipo texto e com a escrita no fundo, desaparecendo ao escrever -->
-                <input type="text" name="name" placeholder="Full Name" required>
-                <input type="email" name="email" placeholder="Email" required>
-            </div>
-            <!-- div para input box de informações -->
-            <div class="input-box">
-                <!-- input do tipo texto e com a escrita no fundo, desaparecendo ao escrever -->
-                <input type="tel" name="phone" placeholder="Phone Number">
-                <input type="text" name="subject" placeholder="Subject">
-   
-            </div>
+            <!-- caixa de formulário para preenchimento -->
+            <form action="#" method="post">
+                <div class="input-box">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
 
-            <!-- Area de texto de mensagem -->
-            <textarea name="message" cols="30" rows="8" placeholder="Message" required></textarea>
+                <div class="input-box">
+                    <input type="tel" name="phone" placeholder="Phone Number">
+                    <input type="text" name="subject" placeholder="Subject">
+                </div>
 
-            <!-- Botão de enviar -->
-            <button type="submit" class="btn">Send Message</button>
-        </form>
-      </section>
+                <!-- Area de texto de mensagem -->
+                <textarea name="message" rows="8" placeholder="Message" required></textarea>
 
-    <!-- Sessão de about -->
-    <section class="about" id="about">
-        <div class="about-img">
-            <img src="imagens/file.png" alt="About me">
-        </div>
-
-        <div class="about-content">
-            <h3>About Me</h3>
-            <h1>Full-Stack and Mobile <span>Developer</span></h1>
-
-            <p>
-                I am a developer focused on building clean, fast and responsive applications for the web and mobile. I enjoy turning ideas into simple interfaces and learning new technologies along the way.
-            </p>
-
-            <a href="#" class="btn">Read More</a>
-        </div>
-    </section>
+                <!-- Botão de enviar -->
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </section>
+    </main>
 
     <footer>
         <p>Copyright &copy; 2026 by Vinicius Alves, All Rights Reserved</p>
     </footer>
+
     <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,23 +1,17 @@
 @charset "UTF-8";
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap');
 
-
+/* ===== Variáveis ===== */
 :root {
-    --main-color: #3d1852;
     --text-color: white;
+    --text-muted: rgba(255, 255, 255, 0.5);
     --bg-color-01: rgb(0, 0, 0);
-    --bg-color-02: rgb(241, 18, 18);
     --accent-color: #b784e0;
     --line-color: rgba(255, 255, 255, 0.25);
+    --header-height: 4.5rem;
 }
 
-html {
-        font-family: "Poppins", sans-serif;
-        font-weight: 100;
-        font-style: normal;
-        font-size: 16px;
-}
-
+/* ===== Base ===== */
 * {
     margin: 0;
     padding: 0;
@@ -25,9 +19,32 @@ html {
     text-decoration: none;
     border: none;
     outline: none;
-    scroll-behavior: smooth;
 }
 
+html {
+    font-family: "Poppins", sans-serif;
+    font-weight: 100;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    /* compensa o header fixo ao clicar nos links do menu */
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    background-color: var(--bg-color-01);
+    color: var(--text-color);
+}
+
+span {
+    color: var(--accent-color);
+}
+
+section {
+    min-height: 100vh;
+    padding: 6rem 6rem 2rem;
+}
+
+/* ===== Header ===== */
 header {
     position: fixed;
     top: 0;
@@ -39,21 +56,13 @@ header {
     justify-content: space-between;
     align-items: center;
     z-index: 100;
-
-    border-bottom: solid 1px var(--line-color);
-}
-
-body {
-    background-color: var(--bg-color-01);
-    color: var(--text-color)
-
+    border-bottom: 1px solid var(--line-color);
 }
 
 .logo {
     font-size: 1.7rem;
     color: var(--text-color);
     font-weight: 600;
-    cursor: default;
 }
 
 .nav a {
@@ -63,19 +72,48 @@ body {
     transition: 0.4s;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a.ativo {
     color: var(--accent-color);
 }
 
-span {
+.menu-btn {
+    display: none;
+    font-size: 2rem;
+    color: var(--text-color);
+    background: transparent;
+    cursor: pointer;
+}
+
+/* ===== Componentes reutilizáveis ===== */
+.titulo-secao {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.8rem;
+    color: var(--text-color);
+    border: 1px solid var(--line-color);
+    transition: 0.4s;
+}
+
+.btn:hover {
     color: var(--accent-color);
+    border-color: var(--accent-color);
 }
 
-section {
-    min-height: 100vh;
-    padding: 6rem 6rem 2rem ;
+/* botão <button> com o mesmo visual do .btn */
+button.btn {
+    font: inherit;
+    background: transparent;
+    cursor: pointer;
 }
 
+/* ===== Home e About (layout lado a lado) ===== */
 .home, .about {
     display: flex;
     flex-direction: row;
@@ -83,11 +121,7 @@ section {
     align-items: center;
 }
 
-.about-img img {
-    width: 100%;
-}
-
-/* ===== Home: quadrado minimalista que se move ===== */
+/* Home: quadrado minimalista que se move */
 .home-conteudo {
     max-width: 560px;
     padding: 2.5rem;
@@ -100,18 +134,19 @@ section {
     border-color: var(--accent-color);
 }
 
-.home-conteudo h1 {
+.home-conteudo .saudacao {
     font-size: 1.2rem;
     font-weight: 300;
+    margin-bottom: 0;
 }
 
-.home-conteudo h2 {
+.home-conteudo h1 {
     font-size: 2.6rem;
     font-weight: 600;
     line-height: 1.2;
 }
 
-.home-conteudo h3 {
+.home-conteudo h2 {
     font-size: 1.3rem;
     font-weight: 300;
     margin-bottom: 1rem;
@@ -139,42 +174,50 @@ section {
     color: var(--accent-color);
 }
 
-.btn {
-    display: inline-block;
-    padding: 0.7rem 1.8rem;
-    color: var(--text-color);
-    border: 1px solid var(--line-color);
-    transition: 0.4s;
-}
-
-.btn:hover {
-    color: var(--accent-color);
-    border-color: var(--accent-color);
-}
-
 @keyframes flutuar {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50%      { transform: translateY(-14px) rotate(0.6deg); }
 }
 
-/* ===== Home: foto redonda ===== */
-.foto-perfil img {
-    width: 320px;
-    height: 320px;
+/* Fotos redondas (Home e About) */
+.foto-perfil img,
+.about-img img {
     object-fit: cover;
     border-radius: 50%;
     border: 1px solid var(--line-color);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .home-conteudo { animation: none; }
+.foto-perfil img {
+    width: 320px;
+    height: 320px;
 }
-/* ===== Títulos de seção ===== */
-.service h2, .portfolio h2 {
-    text-align: center;
+
+.about-img img {
+    width: 340px;
+    height: 340px;
+}
+
+/* About */
+.about-content {
+    max-width: 560px;
+}
+
+.about-content h3 {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--accent-color);
+}
+
+.about-content h2 {
     font-size: 2.4rem;
     font-weight: 600;
-    margin-bottom: 3rem;
+    line-height: 1.2;
+    margin: 0.5rem 0 1.5rem;
+}
+
+.about-content p {
+    font-weight: 300;
+    margin-bottom: 2rem;
 }
 
 /* ===== Serviços: cards só com borda ===== */
@@ -267,13 +310,6 @@ section {
 }
 
 /* ===== Contato: formulário minimalista ===== */
-.contato h2 {
-    text-align: center;
-    font-size: 2.4rem;
-    font-weight: 600;
-    margin-bottom: 3rem;
-}
-
 .contato form {
     max-width: 700px;
     margin: 0 auto;
@@ -314,45 +350,12 @@ section {
 }
 
 .contato ::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-muted);
 }
 
-/* botão <button> com o mesmo visual do .btn */
-button.btn {
-    font: inherit;
-    background: transparent;
-    cursor: pointer;
-}
-
-/* ===== About ===== */
-.about-img img {
-    width: 340px;
-    height: 340px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 1px solid var(--line-color);
-}
-
-.about-content {
-    max-width: 560px;
-}
-
-.about-content h3 {
-    font-size: 1.2rem;
-    font-weight: 300;
+.form-aviso {
+    margin-top: 1rem;
     color: var(--accent-color);
-}
-
-.about-content h1 {
-    font-size: 2.4rem;
-    font-weight: 600;
-    line-height: 1.2;
-    margin: 0.5rem 0 1.5rem;
-}
-
-.about-content p {
-    font-weight: 300;
-    margin-bottom: 2rem;
 }
 
 /* ===== Rodapé ===== */
@@ -364,22 +367,10 @@ footer {
     border-top: 1px solid var(--line-color);
 }
 
-/* ===== Menu: item ativo e botão hambúrguer ===== */
-.nav a.ativo {
-    color: var(--accent-color);
-}
-
-.menu-btn {
-    display: none;
-    font-size: 2rem;
-    color: var(--text-color);
-    background: transparent;
-    cursor: pointer;
-}
-
-.form-aviso {
-    margin-top: 1rem;
-    color: var(--accent-color);
+/* ===== Acessibilidade: menos movimento ===== */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .home-conteudo { animation: none; }
 }
 
 /* ===== Responsivo ===== */
@@ -398,7 +389,7 @@ footer {
         padding: 1.5rem;
     }
 
-    .home-conteudo h2 {
+    .home-conteudo h1 {
         font-size: 2rem;
     }
 }
@@ -434,5 +425,9 @@ footer {
     .foto-perfil img, .about-img img {
         width: 240px;
         height: 240px;
+    }
+
+    .titulo-secao {
+        font-size: 2rem;
     }
 }
